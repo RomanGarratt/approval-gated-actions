@@ -24,6 +24,7 @@ from typing import Any
 from .errors import RefusalCode, Refused, RegistryError
 
 _ID = re.compile(r"^[a-z][a-z0-9_]{1,47}$")
+_PARAM = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
 MAX_PARAMS = 8
 
 Params = dict[str, Any]
@@ -52,8 +53,8 @@ class Param:
     description: str = ""
 
     def __post_init__(self) -> None:
-        if not _ID.fullmatch(self.name):
-            raise RegistryError(f"parameter name must match {_ID.pattern}: {self.name!r}")
+        if not _PARAM.fullmatch(self.name):
+            raise RegistryError(f"parameter name must match {_PARAM.pattern}: {self.name!r}")
         if self.kind not in ("string", "integer", "boolean", "choice"):
             raise RegistryError(f"unknown parameter kind {self.kind!r}")
         if self.kind == "string" and not 0 < self.max_length <= 2000:

@@ -41,7 +41,7 @@ gated_actions = ["py.typed", "evals/*.jsonl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --strict-markers"
+addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
 source = ["gated_actions"]
@@ -64,5 +64,5 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["ANN", "S105", "S106", "S108", "S311"]
+"tests/**" = ["ANN", "S105", "S106", "S108", "S311", "RUF012"]
 "src/gated_actions/errors.py" = ["S105"]  # refusal code names, not secrets
