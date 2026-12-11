@@ -79,8 +79,8 @@ class TestStringParam:
             "UPPER",
             "line\nbreak",
             "tab\there",
-            "zero​width",
-            "rtl‮override",
+            "zero\u200bwidth",
+            "rtl\u202eoverride",
             "nul\x00",
             "bell\x07",
         ],
@@ -96,7 +96,7 @@ class TestStringParam:
 
     def test_unicode_letters_allowed_without_pattern(self):
         p = string("note", max_length=20)
-        assert p.check("café naïve") == "café naïve"
+        assert p.check("caf\u00e9 na\u00efve") == "caf\u00e9 na\u00efve"
 
 
 class TestIntegerParam:
