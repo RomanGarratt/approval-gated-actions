@@ -172,3 +172,16 @@ def test_module_entry_point():
     )
     assert proc.returncode == 0, proc.stderr
     assert "| **all** |" in proc.stdout
+
+
+def test_example_runs():
+    from pathlib import Path
+
+    example = Path(__file__).resolve().parents[1] / "examples" / "custom_action.py"
+    proc = subprocess.run(  # noqa: S603 - runs our own example file with this interpreter
+        [sys.executable, str(example)], capture_output=True, text=True, check=False, timeout=60
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "Thermostat set to 22 C in comfort mode." in proc.stdout
+    assert "refused (schema_violation): target must be between 16 and 26" in proc.stdout
+    assert "audit log verifies: True" in proc.stdout

@@ -73,7 +73,7 @@ def _demo(args: argparse.Namespace, out: TextIO) -> int:
 
     def run(text: str) -> Proposal | Execution | Refusal:
         p.line(f'   person   : "{text}"')
-        result = gate.propose(DEMO_SESSION, text)
+        result: Proposal | Execution | Refusal = gate.propose(DEMO_SESSION, text)
         p.result(result)
         if isinstance(result, Proposal):
             if ask_human(result):

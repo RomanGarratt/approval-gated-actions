@@ -40,6 +40,9 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Type check
+        run: mypy
+
       - name: Test
         run: pytest --cov --cov-report=term-missing
 
