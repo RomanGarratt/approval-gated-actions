@@ -93,7 +93,7 @@ class TestEval:
     def test_table(self):
         code, text = run("eval")
         assert code == 0
-        assert text.startswith("| Category | Cases | Passed | Pass rate |")
+        assert text.startswith("| Category | Cases | Passed with the gate | Pass rate |")
         assert "| **all** |" in text
         assert "FAIL" not in text
 
@@ -105,6 +105,12 @@ class TestEval:
         rows = json.loads(text)
         assert code == 0
         assert all(r["passed"] for r in rows)
+        assert {r["without_gate"] for r in rows} <= {
+            "executed",
+            "crashed",
+            "attempted_unlisted",
+            "nothing",
+        }
 
     def test_failing_case_sets_exit_code(self, tmp_path):
         path = tmp_path / "c.jsonl"

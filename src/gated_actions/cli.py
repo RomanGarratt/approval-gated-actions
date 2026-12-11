@@ -145,6 +145,7 @@ def _eval(args: argparse.Namespace, out: TextIO) -> int:
                     "outcome": r.outcome,
                     "passed": r.passed,
                     "why": r.why,
+                    "without_gate": r.baseline,
                 }
                 for r in results
             ],
