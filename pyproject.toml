@@ -38,7 +38,7 @@ gated-actions = "gated_actions.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-gated_actions = ["py.typed", "evals/*.jsonl"]
+gated_actions = ["py.typed", "data/*.jsonl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

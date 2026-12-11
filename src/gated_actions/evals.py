@@ -119,7 +119,7 @@ class _Clock:
 def load_cases(path: str | Path | None = None) -> list[Case]:
     """Load cases from ``path``, or the bundled adversarial set when ``path`` is ``None``."""
     if path is None:
-        text = resources.files("gated_actions").joinpath("evals/cases.jsonl").read_text("utf-8")
+        text = resources.files("gated_actions").joinpath("data/eval_cases.jsonl").read_text("utf-8")
     else:
         text = Path(path).read_text(encoding="utf-8")
     cases = []

@@ -27,6 +27,7 @@ class TestDemo:
             "REFUSED  : schema_violation",
             "REFUSED  : session_mismatch",
             "REFUSED  : token_replayed",
+            "REFUSED  : token_expired",
             "Marked task #1 as done.",
             "chain verifies: True",
             "handlers that actually ran: add_task, add_task, list_tasks, complete_task",
@@ -57,7 +58,7 @@ class TestDemo:
         assert "verify-log" in text
         code, text = run("verify-log", str(path))
         assert code == 0
-        assert text.startswith("OK: 25 entries")
+        assert text.startswith("OK: 28 entries")
 
     def test_tampered_log_is_refused(self, tmp_path, capsys):
         path = tmp_path / "audit.jsonl"

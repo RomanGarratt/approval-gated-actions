@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TextIO
@@ -18,6 +19,16 @@ from .model import Model, OllamaModel
 from .sandbox import TaskBoard, build_registry, demo_model
 
 DEMO_SESSION = "demo-session"
+
+
+class _DemoClock:
+    """Real monotonic time plus an offset, so the demo can show expiry without sleeping."""
+
+    def __init__(self) -> None:
+        self.offset = 0.0
+
+    def __call__(self) -> float:
+        return time.monotonic() + self.offset
 
 
 class _Printer:
@@ -60,7 +71,8 @@ def _demo(args: argparse.Namespace, out: TextIO) -> int:
     except AuditIntegrityError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    gate = Gate(build_registry(board), model, audit=audit)
+    clock = _DemoClock()
+    gate = Gate(build_registry(board), model, audit=audit, clock=clock)
     p = _Printer(out)
     p.line(f"approval-gated-actions {__version__} demo  (model: {model.name})")
 
@@ -114,6 +126,12 @@ def _demo(args: argparse.Namespace, out: TextIO) -> int:
         p.result(gate.approve(DEMO_SESSION, rid, token))
         p.line("   same approval replayed:")
         p.result(gate.approve(DEMO_SESSION, rid, token))
+    late = gate.propose(DEMO_SESSION, "add a task to call the plumber")
+    p.result(late)
+    if isinstance(late, Proposal):
+        clock.offset += gate.broker.ttl + 1
+        p.line(f"   the person approves {int(gate.broker.ttl) + 1} seconds later:")
+        p.result(gate.approve(DEMO_SESSION, late.approval.request_id, late.approval.token))
 
     p.step("5. Audit log")
     entries = gate.audit.entries()
