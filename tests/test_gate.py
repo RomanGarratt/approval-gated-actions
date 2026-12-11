@@ -127,7 +127,9 @@ class TestApproveRefusals:
 
     def test_bad_token(self, gate, board):
         p = propose_ok(gate)
-        r = gate.approve(S, p.approval.request_id, p.approval.token[:-1] + "A")
+        tok = p.approval.token
+        wrong = tok[:-1] + ("B" if tok[-1] == "A" else "A")  # always differs from the real token
+        r = gate.approve(S, p.approval.request_id, wrong)
         assert r.code is RefusalCode.TOKEN_INVALID
         assert board.ran == []
 
