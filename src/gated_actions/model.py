@@ -206,7 +206,7 @@ class OllamaModel:
                 {"role": "user", "content": request.user},
             ],
         }
-        http_request = urllib.request.Request(  # noqa: S310 - scheme checked in check_endpoint
+        http_request = urllib.request.Request(  # noqa: S310 (scheme checked in check_endpoint)
             self.base_url + "/api/chat",
             data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"},

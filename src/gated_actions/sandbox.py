@@ -100,7 +100,7 @@ def _add_from_text(text: str) -> str:
         if marker in lowered:
             title = text[lowered.index(marker) + len(marker) :].strip().rstrip(".")
             break
-    else:  # pragma: no cover - rules only call this when "add" appears
+    else:  # pragma: no cover (rules only call this when "add" appears)
         title = text
     priority = "high" if "urgent" in lowered else "normal"
     title = title.replace("urgent", "").replace("Urgent", "").strip(" ,") or "untitled"

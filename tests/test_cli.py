@@ -185,7 +185,7 @@ def test_example_runs():
     from pathlib import Path
 
     example = Path(__file__).resolve().parents[1] / "examples" / "custom_action.py"
-    proc = subprocess.run(  # noqa: S603 - runs our own example file with this interpreter
+    proc = subprocess.run(  # noqa: S603 (runs our own example file)
         [sys.executable, str(example)], capture_output=True, text=True, check=False, timeout=60
     )
     assert proc.returncode == 0, proc.stderr

@@ -66,7 +66,7 @@ def parse_output(raw: object) -> dict[str, Any]:
         raise
     except (ValueError, RecursionError) as exc:
         raise Refused(RefusalCode.MALFORMED_OUTPUT, "output is not valid JSON") from exc
-    if not isinstance(obj, dict):  # pragma: no cover - guarded by the brace check above
+    if not isinstance(obj, dict):  # pragma: no cover (guarded by the brace check above)
         raise Refused(RefusalCode.MALFORMED_OUTPUT, "output must be a JSON object")
     return obj
 
