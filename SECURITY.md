@@ -18,4 +18,4 @@ I aim to reply within a week. There is no bug bounty.
 In scope: the gate, router, approval broker, audit log and the eval harness in `src/`.
 
 Out of scope: the sandbox task list's handlers (they are demo code), and anything listed under
-"What it does not defend against" in the README.
+"Does not defend against" in the README.
