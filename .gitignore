@@ -12,3 +12,4 @@ coverage.xml
 htmlcov/
 *.log
 audit*.jsonl
+.mypy_cache/
